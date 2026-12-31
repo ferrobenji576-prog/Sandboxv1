@@ -1,6 +1,10 @@
 EE_BIN  = sandbox.elf
 EE_SRCS = src/main.c
-EE_LIBS = -lgskit -ldmakit -lpad -lm
+
+GSKIT ?= /usr/local/ps2dev/gsKit
+EE_INCS    += -I$(GSKIT)/ee/gs/include -I$(GSKIT)/ee/dma/include
+EE_LDFLAGS += -L$(GSKIT)/lib
+EE_LIBS     = -lgskit -ldmakit -lpad -lm
 
 EE_CFLAGS += -O2 -Wall
 
@@ -9,7 +13,6 @@ DIST_DIR = out
 include $(PS2SDK)/samples/Makefile.pref
 include $(PS2SDK)/samples/Makefile.eeglobal
 
-# Compila y deja el ELF junto con los datos listos para copiar a la PS2
 dist: $(EE_BIN)
 	mkdir -p $(DIST_DIR)
 	cp $(EE_BIN) $(DIST_DIR)/
