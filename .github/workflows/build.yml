@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Instalar herramientas
+        run: |
+          if ! command -v make >/dev/null 2>&1; then
+            apt-get update && apt-get install -y make
+          fi
+
       - name: Compilar y preparar
         run: make dist
 
